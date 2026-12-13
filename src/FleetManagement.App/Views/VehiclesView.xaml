@@ -1,0 +1,47 @@
+<UserControl x:Class="FleetManagement.App.Views.VehiclesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:FleetManagement.App.Views">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Gépjárművek" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Válassz egy járművet a szerkesztéshez, keress rá, vagy vegyél fel új járművet." Margin="0,4,0,0" />
+        </StackPanel>
+
+        <WrapPanel Grid.Row="1" Margin="0,0,0,14" VerticalAlignment="Center">
+            <TextBlock Text="Keresés (rendszám, márka, típus):" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="240" Padding="4" Margin="0,0,8,0" />
+            <Button Content="Keresés" Command="{Binding SearchVehiclesCommand}" Padding="12,6" Margin="0,0,8,0" />
+            <Button Content="Összes" Command="{Binding ClearSearchCommand}" Padding="12,6" />
+        </WrapPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0" ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Rendszám" Binding="{Binding LicensePlate}" Width="*" />
+                    <DataGridTextColumn Header="Márka" Binding="{Binding Brand}" Width="*" />
+                    <DataGridTextColumn Header="Típus" Binding="{Binding Model}" Width="*" />
+                    <DataGridTextColumn Header="Évjárat" Binding="{Binding Year}" Width="70" />
+                    <DataGridTextColumn Header="Üzemanyag" Binding="{Binding FuelType}" Width="90" />
+                    <DataGridTextColumn Header="Km" Binding="{Binding CurrentMileage}" Width="80" />
+                    <DataGridTextColumn Header="Állapot" Binding="{Binding Status}" Width="90" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <views:VehicleFormView Grid.Column="2" />
+        </Grid>
+    </Grid>
+</UserControl>

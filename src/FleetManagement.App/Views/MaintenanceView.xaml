@@ -1,0 +1,64 @@
+﻿<UserControl x:Class="FleetManagement.App.Views.MaintenanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+            <DockPanel LastChildFill="True">
+                <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,0,0,12">
+                    <TextBlock Text="Szervizesemények" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left" />
+                    <Button Content="Frissítés" Command="{Binding LoadCommand}" Style="{StaticResource SecondaryButtonStyle}" DockPanel.Dock="Right" />
+                </DockPanel>
+
+                <TextBlock Text="{Binding StatusMessage}" DockPanel.Dock="Bottom" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,10,0,0" />
+
+                <DataGrid x:Name="MaintenanceGrid"
+                          ItemsSource="{Binding MaintenanceRecords}"
+                          SelectedItem="{Binding SelectedRecord}"
+                          Style="{StaticResource FleetDataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding MaintenanceId}" Width="60" />
+                        <DataGridTextColumn Header="Rendszám" Binding="{Binding LicensePlate}" Width="110" />
+                        <DataGridTextColumn Header="Dátum" Binding="{Binding ServiceDate, StringFormat=yyyy-MM-dd}" Width="110" />
+                        <DataGridTextColumn Header="Leírás" Binding="{Binding Description}" Width="*" />
+                        <DataGridTextColumn Header="Km-állás" Binding="{Binding MileageAtService}" Width="110" />
+                        <DataGridTextColumn Header="Költség" Binding="{Binding Cost, StringFormat={}{0:N2} Ft}" Width="130" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+            <StackPanel>
+                <TextBlock Text="Szerviz rögzítése / szerkesztése" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+                <TextBlock Text="Jármű (rendszám)" />
+                <ComboBox ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}" DisplayMemberPath="LicensePlate" Margin="0,4,0,10" Padding="8,6" />
+
+                <TextBlock Text="Szerviz dátuma" />
+                <DatePicker SelectedDate="{Binding ServiceDate}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Leírás" />
+                <TextBox x:Name="MaintenanceDescriptionTextBox" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputTextBoxStyle}" />
+
+                <TextBlock Text="Költség (Ft)" />
+                <TextBox x:Name="MaintenanceCostTextBox" Text="{Binding Cost, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputTextBoxStyle}" />
+
+                <TextBlock Text="Kilométeróra-állás" />
+                <TextBox x:Name="MaintenanceMileageTextBox" Text="{Binding MileageAtService, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource InputTextBoxStyle}" />
+
+                <WrapPanel Margin="0,8,0,0">
+                    <Button Content="Mentés" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButtonStyle}" />
+                    <Button Content="Új / Törlés űrlap" Command="{Binding ClearFormCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                    <Button Content="Rekord törlése" Command="{Binding DeleteCommand}" Style="{StaticResource SecondaryButtonStyle}" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,41 @@
+<UserControl x:Class="FleetManagement.App.Views.AssignmentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Aktív járműkiosztások" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Új kiosztás indítása és a kijelölt aktív kiosztás lezárása." Margin="0,4,0,0" />
+        </StackPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,14" VerticalAlignment="Center">
+            <TextBlock Text="Szabad jármű:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox ItemsSource="{Binding AvailableVehicles}" SelectedItem="{Binding SelectedVehicle}"
+                      DisplayMemberPath="LicensePlate" Width="150" Margin="0,0,16,0" />
+            <TextBlock Text="Szabad sofőr:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox ItemsSource="{Binding AvailableDrivers}" SelectedItem="{Binding SelectedDriver}"
+                      DisplayMemberPath="Name" Width="180" Margin="0,0,16,0" />
+            <TextBlock Text="Kezdés:" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <DatePicker SelectedDate="{Binding StartDate}" Width="130" Margin="0,0,10,0" />
+            <Button Content="Kiosztás indítása" Command="{Binding CreateCommand}" Padding="12,6" />
+            <Button Content="Kijelölt lezárása" Command="{Binding CloseCommand}" Padding="12,6" Margin="8,0,0,0" />
+            <Button Content="Frissítés" Command="{Binding LoadCommand}" Padding="12,6" Margin="8,0,0,0" />
+        </WrapPanel>
+        <DockPanel Grid.Row="2">
+            <TextBlock DockPanel.Dock="Bottom" Text="{Binding Message}" TextWrapping="Wrap" Margin="0,10,0,0" />
+            <DataGrid ItemsSource="{Binding Assignments}" SelectedItem="{Binding SelectedAssignment}"
+                      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Rendszám" Binding="{Binding LicensePlate}" Width="*" />
+                    <DataGridTextColumn Header="Sofőr" Binding="{Binding DriverName}" Width="*" />
+                    <DataGridTextColumn Header="Kezdés" Binding="{Binding StartDate, StringFormat=d}" Width="*" />
+                    <DataGridTextColumn Header="Lezárás" Binding="{Binding EndDate, StringFormat=d}" Width="*" />
+                    <DataGridTextColumn Header="Állapot" Binding="{Binding Status}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

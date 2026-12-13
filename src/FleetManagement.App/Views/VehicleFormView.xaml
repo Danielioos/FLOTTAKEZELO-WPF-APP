@@ -1,0 +1,45 @@
+<UserControl x:Class="FleetManagement.App.Views.VehicleFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border BorderBrush="#D0D7DE" BorderThickness="1" Padding="18" CornerRadius="6">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Jármű adatai" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14" />
+
+                <TextBlock Text="Rendszám *" />
+                <TextBox Text="{Binding LicensePlate, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Márka *" />
+                <TextBox Text="{Binding Brand, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Típus *" />
+                <TextBox Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Évjárat (1950–2100) *" />
+                <TextBox Text="{Binding YearText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Üzemanyag *" />
+                <ComboBox ItemsSource="{Binding FuelTypeOptions}"
+                          Text="{Binding FuelType, UpdateSourceTrigger=PropertyChanged}"
+                          IsEditable="True" Margin="0,4,0,10" />
+
+                <TextBlock Text="Kilométeróra-állás *" />
+                <TextBox Text="{Binding CurrentMileageText, UpdateSourceTrigger=PropertyChanged}" Margin="0,4,0,10" />
+
+                <TextBlock Text="Állapot *" />
+                <ComboBox ItemsSource="{Binding StatusOptions}"
+                          SelectedItem="{Binding Status}"
+                          Margin="0,4,0,14" />
+
+                <WrapPanel>
+                    <Button Content="Új adatlap" Command="{Binding NewVehicleCommand}" Padding="12,6" Margin="0,0,8,0" />
+                    <Button Content="Mentés" Command="{Binding SaveVehicleCommand}" Padding="12,6" Margin="0,0,8,0" />
+                    <Button Content="Törlés" Command="{Binding DeleteVehicleCommand}" Padding="12,6" />
+                </WrapPanel>
+
+                <Button Content="Lista frissítése" Command="{Binding LoadVehiclesCommand}" HorizontalAlignment="Left" Padding="12,6" Margin="0,10,0,0" />
+                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="0,12,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>
